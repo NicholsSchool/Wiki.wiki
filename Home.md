@@ -3,5 +3,4 @@
 
 This wiki contains guides on FTC and FRC-related things and is a reference for new and old members.
 
-
-## Pages:
+More coming soon!
