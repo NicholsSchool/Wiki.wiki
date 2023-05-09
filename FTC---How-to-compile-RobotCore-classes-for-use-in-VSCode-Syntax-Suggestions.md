@@ -1,11 +1,7 @@
 # FTC / How to compile FTC RobotCore classes for use in VSCode Syntax Suggestions
 
 ## Introduction
-VSCode is our go-to IDE/Code Editor for FRC programming because of the WPILib distro. However, its sleek and uncluttered design and expandability are major reason to use them for other projects, such as FTC programming. However, if you've ever tried to program FTC in VSCode, you might have noticed the many <br>
-`import cannot be resolved` <br>
-or <br>
-`cannot be resolved to a type` <br>
-errors when you try to use objects from the **com.qualcomm.robotcore** library. You may have also noticed the lack of code completion/suggestions. All of this is for one reason. Although OnBotJava can reference the robotcore library, VSCode, by default, cannot. However, by using some special programs, we can extract and recompile this library from the Robot Controller APK file.
+VSCode is our go-to IDE/Code Editor for FRC programming because of the WPILib distro. However, its sleek and uncluttered design and expandability are major reason to use them for other projects, such as FTC programming. However, if you've ever tried to program FTC in VSCode, you might have noticed the many `import ___ cannot be resolved` or `___ cannot be resolved to a type` errors when you try to use objects from the **com.qualcomm.robotcore** library. You may have also noticed the lack of code completion/suggestions. All of this is for one reason. Although OnBotJava can reference the robotcore library, VSCode, by default, cannot. However, by using some special programs, we can extract and recompile this library from the Robot Controller APK file.
 
 ## Prerequisites
 In order to get a working JAR file that VSCode can reference, we need to prepare our workspace to handle all the different filetypes that are used in this process.To do this, you will need to install two extensions for VSCode. If you've used Java in VSCode before, you may already have these extensions. You will also need to install two free programs for decompilation.
@@ -29,7 +25,7 @@ Allows you to unpack the RobotController APK and extract the DEX files which hol
 ## Step 1: Download the APK
 Firstly, you will need to download the latest version of the Robot Controller App from the FTC GitHub. To do this, follow these steps.
 - Go to [https://github.com/FIRST-Tech-Challenge/FtcRobotController](https://github.com/FIRST-Tech-Challenge/FtcRobotController).
-- Navigate to the latest release (this will be on the **right side** of the screen.<br>
+- Navigate to the latest release (this will be on the **right side** of the screen).<br>
 ![image](https://user-images.githubusercontent.com/116019826/236656621-5c660638-fcba-4f10-91b1-405b829ffb68.png)
 - Under Assets, choose "FtcRobotController-release.apk"<br>
 ![image](https://user-images.githubusercontent.com/116019826/236656730-516e4d09-793b-4ce3-9994-a51c09f87730.png)
@@ -46,5 +42,23 @@ Next, we'll need to crack open the file that you just downloaded to get to the D
 ## Step 3: Decompile the DEX files
 After you get the class files from the APK,  you will need to decompile them to get to the Java classes. To do this, follow these steps.
 - Open JADX (You will need to have JADX installed for this step)
-- Click the "Open File" button and select the Classes.dex file from the explorer window that opens.
+- Click the "Open File" button and select the Classes.dex file from the explorer window that opens.<br>
 ![image](https://user-images.githubusercontent.com/116019826/236722018-57f76373-0605-4efd-9da2-ecaf023d0094.png)
+- Once you see the sidebar populate with the classes and folders, press the save icon at the top of the window to export these classes.<br>
+![image](https://user-images.githubusercontent.com/116019826/236841223-57e9f2ae-a5c2-4458-a475-c417f986721e.png)
+- Save these classes to a folder named "Classes".<br>
+![image](https://user-images.githubusercontent.com/116019826/236844462-dac6d61b-d1c3-4f34-bf6f-75981f2bb903.png)
+- Don't worry about the errors and warnings that appear during the export, these are likely missing references for the classes that you are exporting. They will not affect the syntax completion for your code.
+- **IMPORTANT!** Remember to repeat this process for the "Classes2.dex" file.
+
+## Step 4: Prepare classes for compilation
+You can now consolidate both of your folders into one and delete any unwanted classes. To do this, follow these steps.
+- Open both the Classes and Classes2 folders in separate explorer windows.
+- Drag the "sources" folder within "Classes" **ON TOP OF** the "Classes2" folder.<br>
+![image](https://user-images.githubusercontent.com/116019826/236988652-d7d1f302-c8bf-4198-8c01-9a44f5809d8b.png)
+- Delete the classes2 folder as well as any unwanted classes. (com.qualcomm and com.vuforia will be enough for FTC, most of the other classes are android related things)<br>
+![image](https://user-images.githubusercontent.com/116019826/236988822-6681b588-10e6-4430-935f-a8157ba24dc7.png)
+
+##Step 5: COMPILATION
+Finally, you can take these class files and combine them into a compiled JAR file for use in programming.
+- Open VSCode (You will need to have Project manager and Java Language Support addons for this step).
