@@ -1,7 +1,7 @@
 # FTC / How to compile FTC RobotCore classes for use in VSCode Syntax Suggestions
 
 ## Introduction
-VSCode is our go-to IDE/Code Editor for FRC programming because of the WPILib distro. However, its sleek and uncluttered design and expandability are major reason to use them for other projects, such as FTC programming. However, if you've ever tried to program FTC in VSCode, you might have noticed the many `import ___ cannot be resolved` or `___ cannot be resolved to a type` errors when you try to use objects from the **com.qualcomm.robotcore** library. You may have also noticed the lack of code completion/suggestions. All of this is for one reason. Although OnBotJava can reference the robotcore library, VSCode, by default, cannot. However, by using some special programs, we can extract and recompile this library from the Robot Controller APK file.
+VSCode is our go-to IDE/Code Editor for FRC programming because of the WPILib distro. However, its sleek and uncluttered design and its expandability are major reasons to use them for other projects, such as FTC programming. However, if you've ever tried to program FTC in VSCode, you might have noticed the many `import ___ cannot be resolved` or `___ cannot be resolved to a type` errors when you try to use objects from the **com.qualcomm.robotcore** library. You may have also noticed the lack of code completion/suggestions. All of this is for one reason. Although OnBotJava can reference the robotcore library, VSCode, by default, cannot. However, by using some special programs, we can extract and recompile this library from the Robot Controller APK file.
 
 ## Prerequisites
 In order to get a working JAR file that VSCode can reference, we need to prepare our workspace to handle all the different filetypes that are used in this process.To do this, you will need to install two extensions for VSCode. If you've used Java in VSCode before, you may already have these extensions. You will also need to install two free programs for decompilation.
@@ -62,3 +62,9 @@ You can now consolidate both of your folders into one and delete any unwanted cl
 ##Step 5: COMPILATION
 Finally, you can take these class files and combine them into a compiled JAR file for use in programming.
 - Open VSCode (You will need to have Project manager and Java Language Support addons for this step).
+- Click the "Open Folder" Button.<br>
+![image](https://user-images.githubusercontent.com/116019826/236996209-ffd3731d-5925-4271-a3de-8c42e9c0ec07.png)
+- Navigate to the "sources" folder inside your "Classes" folder and open it.
+- Open the project manager towards the bottom of the sidebar.
+- Click the export button at the top of the project manager section.
+
