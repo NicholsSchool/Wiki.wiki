@@ -93,4 +93,5 @@ If you open your classes folder or your FTC Project and do not see the project m
 ## Appendix B: Nonsensical Errors
 You may see some new errors that don't make sense, such as, "The type __ must implement the inherited abstract method OpModeInternal.newGamepadDataAvailable(Gamepad, Gamepad)". These are obviously not legitimate errors, but to quote [W3Docs](https://www.w3docs.com/snippets/java/how-to-decompile-dex-into-java-source-code.html#:~:text=Keep%20in%20mind,it%20work%20properly.),<br>
 > Keep in mind that decompiling DEX files is not an exact science, and the quality of the decompiled source code may vary depending on the complexity of the DEX file and the capabilities of the decompiler. The decompiled source code may not always be 100% accurate, and you may need to make manual adjustments to the code to make it work properly.
+
 These errors can be easily ignored, and if they trip you up too much, you can manually edit the decompiled classes to fix them, and then recompile.
