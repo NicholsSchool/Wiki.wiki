@@ -59,12 +59,38 @@ You can now consolidate both of your folders into one and delete any unwanted cl
 - Delete the classes2 folder as well as any unwanted classes. (com.qualcomm and com.vuforia will be enough for FTC, most of the other classes are android related things)<br>
 ![image](https://user-images.githubusercontent.com/116019826/236988822-6681b588-10e6-4430-935f-a8157ba24dc7.png)
 
-##Step 5: COMPILATION
+## Step 5: COMPILATION
 Finally, you can take these class files and combine them into a compiled JAR file for use in programming.
 - Open VSCode (You will need to have Project manager and Java Language Support addons for this step).
 - Click the "Open Folder" Button.<br>
 ![image](https://user-images.githubusercontent.com/116019826/236996209-ffd3731d-5925-4271-a3de-8c42e9c0ec07.png)
-- Navigate to the "sources" folder inside your "Classes" folder and open it.
-- Open the project manager towards the bottom of the sidebar.
-- Click the export button at the top of the project manager section.
+- Navigate to the "sources" folder inside your "Classes" folder and open it.<br>
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/bc77ee18-1e96-43dd-8fb1-b3ed5a065861)
+- Open the project manager towards the bottom of the sidebar.<br>
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/48db8fec-2619-43f6-b6f5-3961dbb11b04)
+- Click the export button at the top of the project manager section.<br>
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/1bf99566-3c53-4b97-8793-44b2f4a24106)
+- At the bottom right, you should recieve a notification that the build has failed. This is normal and due to the errors we saw earlier. However, we only want to compile, so click "Proceed".<br>
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/676b7c5a-1674-49ab-8f6c-c968e514fcd3)
+- At this point, you should see some activity in the terminal. This means that the compilation is underway.<br>
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/42fb159f-081f-4c0e-a308-ee3a4adc0442)
+- Once the compilation has finished, you should see your final file appear in the "Sources" directory.<br>
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/d1403869-c38e-4921-959d-5ddfc4e77308)
+- You can move and rename this file as you wish.
 
+## Step 6: Using your JAR
+Great job! You have just finished making your FTC classes JAR. This will help VSCode IntelliSense understand your code better. Let's find out how to use this in a practical application. To do this, follow these steps.
+- Open your FTC Project of choice.
+- Go to the Project Manager of this project and find "Referenced Libraries"<br>
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/c41e4301-92ee-44ae-a909-27f9d1188c70)
+- Click the plus icon and select your JAR file.<br>
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/f007f2a7-283b-44d7-b9a1-8358fd704155)
+- You should now see the `cannot be resolved` errors disappear.
+
+## Appendix A: Project Manager not showing up
+If you open your classes folder or your FTC Project and do not see the project manager, you can fix it by opening a .java file in the editor. This will tell the extension that you are working on a Java Project and it will initialize.
+
+## Appendix B: Nonsensical Errors
+You may see some new errors that don't make sense, such as, "The type __ must implement the inherited abstract method OpModeInternal.newGamepadDataAvailable(Gamepad, Gamepad)". These are obviously not legitimate errors, but to quote [W3Docs](https://www.w3docs.com/snippets/java/how-to-decompile-dex-into-java-source-code.html#:~:text=Keep%20in%20mind,it%20work%20properly.),<br>
+> Keep in mind that decompiling DEX files is not an exact science, and the quality of the decompiled source code may vary depending on the complexity of the DEX file and the capabilities of the decompiler. The decompiled source code may not always be 100% accurate, and you may need to make manual adjustments to the code to make it work properly.
+These errors can be easily ignored, and if they trip you up too much, you can manually edit the decompiled classes to fix them, and then recompile.
