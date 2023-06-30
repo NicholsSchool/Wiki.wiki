@@ -1,0 +1,59 @@
+# Methodology
+- VSCode and Codespaces for code writing
+- FTCSDK for debugging on VSCode
+- GitHub for repo
+- Live Share Extension for realtime collabs
+- FTC for VSCode OR OnBotJava for Build and Run
+
+# Code Formatting
+
+## Simple Functionality
+
+- One TeleOp which handles everything
+
+## Complex Functionality and Season Bots
+
+- Teleop
+- Auto
+- Subsystem for Drivetrain
+- Subsystem for Effectors
+
+# Naming Conventions
+
+## Classes
+
+- Auto: "[name]Auto"
+- TeleOp: "[name]TeleOp"
+- Drivetrain Subsystem: "[name]Drive"
+- Effector Subsystem: "[name]Effectors"
+- Constants and Data Inputs: "[name]Data"
+
+## Methods
+
+### Drivetrain:
+
+- drive() (use power)
+- moveToPosition() (uses PID and encoders)
+- moveToObject() (uses PID, calls drive() to pathfind)
+
+### Effectors:
+
+- intake() (for two-part system)
+- move() (use power)
+- sendToPosition() (use encoders)
+- grab()
+- release()
+
+### Data:
+
+- [sensorName].value
+- [sensorName].value_x
+- [sensorName].isTriggered
+
+## Objects
+
+### Motors:
+
+- leftMotor
+- rightMotor
+- [discriminator]Motor (X or Swerve)
