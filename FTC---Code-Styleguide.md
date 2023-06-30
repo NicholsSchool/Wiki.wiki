@@ -33,16 +33,16 @@
 ### Drivetrain:
 
 - drive() (use power)
-- moveToPosition() (uses PID and encoders)
-- moveToObject() (uses PID, calls drive() to pathfind)
+- driveToPosition() (uses PID and encoders)
+- driveToObject() (uses PID, calls drive() to pathfind)
 
 ### Effectors:
 
-- intake() (for two-part system)
-- move() (use power)
+- send() (use power)
 - sendToPosition() (use encoders)
 - grab()
 - release()
+- intake() (for two-part system)
 
 ### Data:
 
