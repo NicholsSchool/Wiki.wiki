@@ -79,4 +79,62 @@ Now it's time to use these new tools to develop some code for your robot. If you
 
 ## Cloning the FtcRobotController code
 
-The first step to creating an FTC project is cloning the FTC SDK, found at [github.com/FIRST-Tech-Challenge/FtcRobotController](https://github.com/FIRST-Tech-Challenge/FtcRobotController). You will need to `git clone` this into your project folder.
+The first step to creating an FTC project is cloning the FTC SDK, found at [github.com/FIRST-Tech-Challenge/FtcRobotController](https://github.com/FIRST-Tech-Challenge/FtcRobotController). You will need to `git clone` this into your project folder. This is made a lot easier with the GitHub extension, as you just need to use `Control + Shift + P` to open the Command Palette, and then use the Git:Clone command.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/620c889a-0ccf-41ab-b45d-1070a59ba2cc)
+
+Then, click "Clone from Github" and search for FtcRobotController. Make sure to select the repository from FIRST-Tech-Challenge.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/df2109a1-d0b7-4215-b51f-cd9c08d95114)
+
+Choose to clone into the folder for your project, then make sure you select "Open" or "Open in New Window" so that the cloned repository opens up in a new workspace.
+
+## Setting up the repository for your own use
+
+The first step to using the FTC SDK is to make sure you are working in your own GitHub repository instead of the one you just cloned from. To do this, we will again use VS Code's Git interface. Go to the Source Control tab on the sidebar.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/25f9ba03-856f-4d11-bee1-39e0315d84ec)
+
+Here, make sure that the Git interface is initialized, then use the three dots to navigate to the `Remove Remote` option as shown below.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/272f1913-6e9a-4bbc-9392-593318243716)
+
+Here, remove the remote to the FtcRobotController github.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/f8d1371a-836e-4c71-bdf6-47ec3c3f4d3f)
+
+Then, navigate to the `Add Remote` option:
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/35eb3d28-fb73-4aae-976e-9b41f5e2a90f)
+
+Click `Add remote from GitHub` and then choose your project's repository. This should be a **fresh repository made specifically for this project**.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/ebcad4bb-07a1-41ee-a698-e6bf0cbabd46)
+
+Be sure to name the remote `origin` just like the one we removed.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/ec0e4729-d920-41b4-8fcc-b2f52f5dab56)
+
+Finally, click the `Publish Branch` button on the Source Control panel, and your repository should now be populated with the FTC SDK Code.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/ad642d11-a865-401b-b498-af7510016dd3)
+
+You have now initialized the repository on GitHub. Now, let's get to developing.
+
+## Developing using the FTC SDK
+
+If you are used to developing with OnBotJava, you may not be familiar with the complete SDK file structure. However, your team's code should only be stored inside the `TeamCode\src\main\java\org\firstinspires\ftc\teamcode` folder, shown in VS Code like so:
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/73610e7c-23f1-4a5f-afe7-717cc7d76114)
+
+Here, there should be only a README file, but you can add your TeleOp and Auto here, as well as any Constants and HardwareMap classes.
+
+The sample code for Iterative OpMode and Linear OpMode, as well as any others, are contained in the FtcRobotController\src\main\java\org\firstinspires\ftc\robotcontroller\external\samples\ folder, shown in VS Code as:
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/2ccfa3ec-7183-49cc-958d-bacdd7eb2e77)
+
+## Pushing Code to a Robot
+
+
+
+## Pushing Code to GitHub
