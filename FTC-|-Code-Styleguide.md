@@ -17,6 +17,7 @@
 - Auto
 - Subsystem for Drivetrain
 - Subsystem for Effectors
+- Constants Class
 
 # Naming Conventions
 
@@ -26,7 +27,7 @@
 - TeleOp: "[name]TeleOp"
 - Drivetrain Subsystem: "[name]Drive"
 - Effector Subsystem: "[name]Effectors"
-- Constants and Data Inputs: "[name]Data"
+- Constants: "[name]Constants"
 
 ## Methods
 
