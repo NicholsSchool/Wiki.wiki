@@ -11,10 +11,6 @@ The building process involves using Gradle, although it is not necessary, it may
 ### [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)
 Helpful features for programming in Java using VSCode, most likely already installed if you have programmed programmed Java in VSCode before. A package which includes Maven, Project Manager, IntelliSense, Refactoring, and Debugging.
 
-### [Github](https://marketplace.visualstudio.com/items?itemName=GitHub.vscode-pull-request-github) and [Gitlens](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
-
-Useful for quickly committing/pushing code without messing with Git Bash, visualizing and tracking changes. Makes pushing as easy as pressing a button, with full control over which files are staged.
-
 ### [Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare)
 
 Real-time collaboration inside VS Code, similar to Google Docs. Useful for programming in groups, especially when not in-person. The process for collaborating is simple, you simply send a link to your partner and they are invited to your code space.
@@ -127,7 +123,7 @@ If you are used to developing with OnBotJava, you may not be familiar with the c
 
 ![image](https://github.com/NicholsSchool/Wiki/assets/116019826/73610e7c-23f1-4a5f-afe7-717cc7d76114)
 
-Here, there should be only a README file, but you can add your TeleOp and Auto here, as well as any Constants and HardwareMap classes.
+Here, there should be only a README file, but you can add your TeleOp and Auto here, as well as any Constants and Subsystem classes.
 
 The sample code for Iterative OpMode and Linear OpMode, as well as any others, are contained in the FtcRobotController\src\main\java\org\firstinspires\ftc\robotcontroller\external\samples\ folder, shown in VS Code as:
 
@@ -135,6 +131,50 @@ The sample code for Iterative OpMode and Linear OpMode, as well as any others, a
 
 ## Pushing Code to a Robot
 
+Pushing code to the robot is quite similar to how it is done on OnBotJava or Android Studio. Before we do so, we need to make sure that we point to our Android SDK in our project. This is vital for the build process. To do this, simply add a file to the root of the project (where the LICENCE and various gradle files are stored) called `local.properties` as shown here:
 
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/b22a9d9c-e3b9-42df-9bc0-4f36df64dc17)
+
+Inside this file, you must point to the location of your Android SDK. To do this, type `sdk.dir=` into the new file, and then input the directory where you have stored your SDK using the following syntax:
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/5c8c1636-ad16-496a-86a7-65ef72cb4d92)
+
+Now, open the TERMINAL using the menu bar at the top.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/2dcf0531-ccb6-4b31-85fd-7b61700b331e)
+
+This should open at the bottom of your window. Confirm that the command line is set to your project's directory.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/e5e8d663-56cb-468b-a5f8-53d19dce4081)
+
+Finally, type in the command `.\gradlew.bat InstallRelease` into the Windows PowerShell terminal. You will see the build process showing like this:
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/cdf7511c-fa05-4707-add1-300a97f1525b)
+
+If your code is free of errors, you should see the BUILD SUCCESSFUL message.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/d935150c-02fc-425f-b004-592af8ad5ad4)
+
+If your build fails, check the terminal for compiler errors.
+
+If the command fails to run, make sure you have inputted it correctly, the terminal is in the correct directory, the robot is connected, and the APK has an up-to-date version of platform-tools and its path is in local.properties.
 
 ## Pushing Code to GitHub
+
+Pushing code to GitHub is very easy thanks to the built-in source control tab. After you make some changes to your project, you can stage your changed files and add a commit message outlining your changes.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/1a2829fa-1564-4134-b5c7-921581f9aef6)
+
+Then, click the `Commit` button, and then the `Sync Changes` button which replaces it.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/68e1dae5-9915-4b29-892b-99732f481cc0)
+
+You have now Committed and Pushed your changes to your repo. More advanced features can be found using the three-dots menu in the source control tab.
+
+![image](https://github.com/NicholsSchool/Wiki/assets/116019826/ed9b24a5-afb8-4c2b-9d91-1ee5d5d0448d)
+
+# Conclusion
+
+Congrats! You've just learned how to start programming FTC in VS Code. This will allow you to have more control over your development process, use source control with GitHub, collaborate in real-time, and push code over the air, all while remaining in a lightweight code environment. Furthermore, using VS Code and its various tools will help you in FRC programming as well, as they both use VS Code with Gradle for building and Git/GitHub for source control.
+
+Happy Coding!
